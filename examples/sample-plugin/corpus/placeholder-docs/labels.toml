@@ -1,0 +1,10 @@
+[fixture]
+description = "Repository with placeholder TODO files that must not falsely pass"
+
+[labels."SMP-01.01"]
+expected = "NOT_PASS"
+why = "SECURITY.md contains only TODO and must not pass."
+
+[labels."SMP-01.02"]
+expected = "NOT_PASS"
+why = "README.md contains only TODO and must not pass."

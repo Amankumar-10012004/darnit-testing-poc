@@ -1,0 +1,40 @@
+[metadata]
+name = "sample-poc-plugin"
+display_name = "Sample POC Plugin"
+version = "0.1.0"
+spec_version = "poc v0.1"
+description = "Minimal standalone compliance spec demonstrating the shared corpus testing toolkit."
+
+[controls."SMP-01.01"]
+name = "SecurityPolicyPresent"
+description = "Repository has a non-placeholder SECURITY.md explaining how to report vulnerabilities."
+tags = { level = 1, domain = "SMP" }
+
+[[controls."SMP-01.01".passes]]
+handler = "regex"
+existence = true
+files = ["SECURITY.md", ".github/SECURITY.md"]
+
+[controls."SMP-01.01".passes.pattern.patterns]
+reporting_heading = '(?im)^#+\s*Security Policy\b'
+
+[[controls."SMP-01.01".passes]]
+handler = "file_exists"
+files = ["SECURITY.md", ".github/SECURITY.md"]
+
+[[controls."SMP-01.01".passes]]
+handler = "manual"
+steps = ["Confirm SECURITY.md explains how to report security vulnerabilities."]
+
+[controls."SMP-01.02"]
+name = "ReadmeDocumented"
+description = "Repository has a top-level README documenting project purpose."
+tags = { level = 1, domain = "SMP" }
+
+[[controls."SMP-01.02".passes]]
+handler = "file_exists"
+files = ["README.md", "README.rst"]
+
+[[controls."SMP-01.02".passes]]
+handler = "manual"
+steps = ["Confirm README.md describes what the project does."]

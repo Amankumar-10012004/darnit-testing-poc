@@ -1,0 +1,10 @@
+[fixture]
+description = "Empty repository missing SECURITY.md and README.md"
+
+[labels."SMP-01.01"]
+expected = "FAIL"
+why = "No SECURITY.md file exists."
+
+[labels."SMP-01.02"]
+expected = "FAIL"
+why = "No README.md file exists."

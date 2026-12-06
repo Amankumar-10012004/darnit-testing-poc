@@ -1,0 +1,6 @@
+[fixture]
+description = "Repository with a valid Security Policy document"
+
+[labels."SMP-01.01"]
+expected = "PASS"
+why = "SECURITY.md includes the required Security Policy heading."
